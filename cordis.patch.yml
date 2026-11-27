@@ -1,0 +1,4 @@
+# name must equal "name" in package.json
+- insert:
+    - id: dsh-go-connect-mika
+      name: dsh-go-connect-mika
