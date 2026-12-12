@@ -1,8 +1,11 @@
 {
   "name": "dsh-go-connect-mika",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "type": "module",
   "main": "lib/index.js",
+  "scripts": {
+    "test": "node scripts/smoke.mjs"
+  },
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
@@ -47,12 +50,14 @@
   "engines": {
     "dsh": ">=0.2.1-rc.2 <0.3.0-0"
   },
-  "description": "把 dsh-go 宿主已接好的模型，以 OpenAI 兼容地址在局域网内共享给任意客户端（Mika、平板、电脑等），并可直连 Mika 的 MCP 把任务派给它。代理跑在引擎进程内，端口自动探测与顺延；非本机客户端用一键生成的设备令牌（只存哈希、可撤销、失败限速），网关 key 仅限本机；外部调用照常计入宿主用量账本。",
+  "description": "把 dsh-go 宿主已接好的模型，以 OpenAI 兼容地址在局域网内共享给任意客户端（Mika、平板、电脑等），并可直连 Mika 的 MCP 把任务派给它。代理跑在引擎进程内，上游端口自动探测；非本机客户端用一键生成的设备令牌（只存哈希、可撤销、失败限速），网关 key 仅限本机，管理接口与调用面分开鉴权；外部调用照常计入宿主用量账本。",
   "files": [
     "lib",
+    "scripts",
     "cordis.patch.yml",
     "README.md",
     "README.zh.md",
+    "CHANGELOG.md",
     "LICENSE",
     "package.json"
   ],
@@ -75,7 +80,7 @@
     "type": "git",
     "url": "https://github.com/YOUNG-FELIX/dsh-go-connect-mika.git"
   },
-  "author": "young-felix <felix.y.young04@gmail.com>",
+  "author": "young-felix",
   "homepage": "https://github.com/YOUNG-FELIX/dsh-go-connect-mika#readme",
   "bugs": {
     "url": "https://github.com/YOUNG-FELIX/dsh-go-connect-mika/issues"
